@@ -1,0 +1,16 @@
+# Public repository. Keep local additions, media and credentials out.
+*
+!/.gitignore
+!/README.md
+!/SKILL.md
+!/agents/
+!/agents/openai.yaml
+!/references/
+!/references/layouts.md
+!/references/douyin.md
+!/references/production.md
+!/references/publishing.md
+!/examples/
+!/examples/resume.md
+!/assets/
+!/assets/compare.html

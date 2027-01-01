@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>两版封面对比 · mino</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f7f6f2;color:#1f211e;margin:0;font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1180px;margin:auto;padding:clamp(12px,3vw,40px)}
+header,nav,figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+header{border-top:3px solid;padding:16px 0 24px}
+h1{margin:0;font-size:clamp(20px,3vw,30px);letter-spacing:-.04em}
+h1 span{color:#246547;font-size:.74em;margin-right:12px}
+button,label{font:inherit;font-size:14px;cursor:pointer}
+button{border:1px solid #b8b8ae;background:none;color:inherit;border-radius:30px;padding:7px 14px}
+button[aria-pressed=true]{background:#20241f;color:white;border-color:#20241f}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,24px);margin:auto}
+section.mini{max-width:336px;gap:16px}
+figure{margin:0;border-top:1px solid #b0b3a9;min-width:0}
+figcaption{margin:12px 0;align-items:baseline}
+strong{font-size:clamp(15px,2vw,21px);overflow-wrap:anywhere}
+small{font-size:12px;color:#53594f;font-variant-numeric:tabular-nums}
+.mini strong{font-size:15px}
+.mini figcaption{display:block}
+img{width:100%;height:auto;display:block}
+[hidden]{display:none}
+label{display:block;color:#246547;text-decoration:underline;text-underline-offset:4px;margin-top:8px;padding:8px 0}
+img[hidden]+label{background:#eceee7;display:grid;place-content:center;aspect-ratio:3/4;border:1px dashed #8a9585}
+label:focus-within,button:focus-visible{outline:3px solid #2969ca;outline-offset:3px}
+input{width:1px;height:1px;position:absolute;opacity:0}
+@media(max-width:640px){header{gap:16px}figcaption{display:block}strong,small{display:block}strong{min-height:1.5em}}
+</style>
+</head><body>
+<main>
+<header><h1><span>mino</span>两版封面对比</h1>
+<nav aria-label="预览宽度"><button aria-pressed="true">等宽原图</button><button aria-pressed="false">缩略图</button></nav></header>
+<section>
+<figure><figcaption><strong>A · 创意道具</strong><small role="status">未选图</small></figcaption>
+<img hidden data-file="" alt="A 版封面"><label><input type="file" accept="image/jpeg,image/png,image/webp"><span>选择 A 版</span></label></figure>
+<figure><figcaption><strong>B · 抖音演示</strong><small role="status">未选图</small></figcaption>
+<img hidden data-file="" alt="B 版封面"><label><input type="file" accept="image/jpeg,image/png,image/webp"><span>选择 B 版</span></label></figure>
+</section>
+</main>
+<script>
+const pair = document.querySelector('section');
+const buttons = document.querySelectorAll('button');
+buttons.forEach((button, index) => button.onclick = () => {
+  pair.classList.toggle('mini', index === 1);
+  buttons.forEach(other => other.setAttribute('aria-pressed', String(button === other)));
+});
+for (const figure of document.querySelectorAll('figure')) {
+  const image = figure.querySelector('img');
+  const pick = figure.querySelector('input');
+  const status = figure.querySelector('small');
+  const caption = figure.querySelector('label span');
+  const initial = caption.textContent;
+  let objectURL;
+  image.onload = () => {
+    status.textContent = image.naturalWidth + ' × ' + image.naturalHeight;
+    image.hidden = false;
+    caption.textContent = '更换图片';
+  };
+  image.onerror = () => {
+    status.textContent = '图片无法打开';
+    image.hidden = true;
+    caption.textContent = initial;
+  };
+  pick.onchange = () => {
+    const file = pick.files[0];
+    if (!file) return;
+    if (objectURL) URL.revokeObjectURL(objectURL);
+    objectURL = URL.createObjectURL(file);
+    image.src = objectURL;
+    pick.value = '';
+  };
+  const local = image.dataset.file;
+  if (location.protocol === 'file:' && /^cover-[ab]\.(png|jpe?g|webp)$/i.test(local)) {
+    image.src = './' + encodeURIComponent(local);
+  }
+}
+</script>
+</body></html>
