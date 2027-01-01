@@ -4,26 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>两版封面对比 · mino</title>
+<title>封面对比 · mino</title>
 <style>
 *{box-sizing:border-box}
 body{background:#f7f6f2;color:#1f211e;margin:0;font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif}
 main{max-width:1180px;margin:auto;padding:clamp(12px,3vw,40px)}
 header,nav,figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+header{row-gap:16px}
+nav{justify-content:flex-start}
 header{border-top:3px solid;padding:16px 0 24px}
 h1{margin:0;font-size:clamp(20px,3vw,30px);letter-spacing:-.04em}
 h1 span{color:#246547;font-size:.74em;margin-right:12px}
 button,label{font:inherit;font-size:14px;cursor:pointer}
-button{border:1px solid #b8b8ae;background:none;color:inherit;border-radius:30px;padding:7px 14px}
+button{border:1px solid #b8b8ae;background:none;color:inherit;border-radius:30px;padding:9px 13px}
 button[aria-pressed=true]{background:#20241f;color:white;border-color:#20241f}
 section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,24px);margin:auto}
-section.mini{max-width:336px;gap:16px}
+.mini section{max-width:336px;gap:16px}
+section{scroll-margin-top:260px}
+@media(min-width:720px){
+  #six{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mini #six{max-width:512px}
+}
 figure{margin:0;border-top:1px solid #b0b3a9;min-width:0}
 figcaption{margin:12px 0;align-items:baseline}
 strong{font-size:clamp(15px,2vw,21px);overflow-wrap:anywhere}
 small{font-size:12px;color:#53594f;font-variant-numeric:tabular-nums}
 .mini strong{font-size:15px}
-.mini figcaption{display:block}
+.mini figcaption,.mini strong,.mini small{display:block}
 img{width:100%;height:auto;display:block}
 [hidden]{display:none}
 label{display:block;color:#246547;text-decoration:underline;text-underline-offset:4px;margin-top:8px;padding:8px 0}
@@ -31,24 +38,57 @@ img[hidden]+label{background:#eceee7;display:grid;place-content:center;aspect-ra
 label:focus-within,button:focus-visible{outline:3px solid #2969ca;outline-offset:3px}
 input{width:1px;height:1px;position:absolute;opacity:0}
 @media(max-width:640px){header{gap:16px}figcaption{display:block}strong,small{display:block}strong{min-height:1.5em}}
+@media(max-width:540px){h1{width:100%}header{gap:12px 6px}nav{gap:5px}button{padding:10px clamp(6px,2.1vw,11px)}}
 </style>
 </head><body>
-<main>
-<header><h1><span>mino</span>两版封面对比</h1>
+<main data-count="2">
+<header><h1><span>mino</span>封面对比</h1>
+<nav aria-label="对比数量"><button aria-controls="two" aria-pressed="true">两版对比</button><button aria-controls="six" aria-pressed="false">六版对比</button></nav>
 <nav aria-label="预览宽度"><button aria-pressed="true">等宽原图</button><button aria-pressed="false">缩略图</button></nav></header>
-<section>
-<figure><figcaption><strong>A · 创意道具</strong><small role="status">未选图</small></figcaption>
+<section id="two" aria-label="两版对比">
+<figure data-id="a"><figcaption><strong>A · 创意道具</strong><small role="status">未选图</small></figcaption>
 <img hidden data-file="" alt="A 版封面"><label><input type="file" accept="image/jpeg,image/png,image/webp"><span>选择 A 版</span></label></figure>
-<figure><figcaption><strong>B · 抖音演示</strong><small role="status">未选图</small></figcaption>
+<figure data-id="b"><figcaption><strong>B · 抖音演示</strong><small role="status">未选图</small></figcaption>
 <img hidden data-file="" alt="B 版封面"><label><input type="file" accept="image/jpeg,image/png,image/webp"><span>选择 B 版</span></label></figure>
+</section>
+<section id="six" aria-label="六版对比" hidden>
+<figure data-id="01"><figcaption><strong>01 · 真人演示</strong><small role="status">未选图</small></figcaption>
+<img hidden data-file="" alt="01 版封面"><label><input type="file" accept="image/jpeg,image/png,image/webp"><span>选择 01 版</span></label></figure>
+<figure data-id="02"><figcaption><strong>02 · 实操教程</strong><small role="status">未选图</small></figcaption>
+<img hidden data-file="" alt="02 版封面"><label><input type="file" accept="image/jpeg,image/png,image/webp"><span>选择 02 版</span></label></figure>
+<figure data-id="03"><figcaption><strong>03 · 问题反应</strong><small role="status">未选图</small></figcaption>
+<img hidden data-file="" alt="03 版封面"><label><input type="file" accept="image/jpeg,image/png,image/webp"><span>选择 03 版</span></label></figure>
+<figure data-id="04"><figcaption><strong>04 · 大屏小人</strong><small role="status">未选图</small></figcaption>
+<img hidden data-file="" alt="04 版封面"><label><input type="file" accept="image/jpeg,image/png,image/webp"><span>选择 04 版</span></label></figure>
+<figure data-id="05"><figcaption><strong>05 · 工具实测</strong><small role="status">未选图</small></figcaption>
+<img hidden data-file="" alt="05 版封面"><label><input type="file" accept="image/jpeg,image/png,image/webp"><span>选择 05 版</span></label></figure>
+<figure data-id="06"><figcaption><strong>06 · 观点大字</strong><small role="status">未选图</small></figcaption>
+<img hidden data-file="" alt="06 版封面"><label><input type="file" accept="image/jpeg,image/png,image/webp"><span>选择 06 版</span></label></figure>
 </section>
 </main>
 <script>
-const pair = document.querySelector('section');
-const buttons = document.querySelectorAll('button');
-buttons.forEach((button, index) => button.onclick = () => {
-  pair.classList.toggle('mini', index === 1);
-  buttons.forEach(other => other.setAttribute('aria-pressed', String(button === other)));
+const main = document.querySelector('main');
+const modes = document.querySelectorAll('button[aria-controls]');
+function showMode(id) {
+  for (const button of modes) {
+    const target = button.getAttribute('aria-controls');
+    document.getElementById(target).hidden = target !== id;
+    button.setAttribute('aria-pressed', String(target === id));
+  }
+}
+for (const button of modes) {
+  button.onclick = () => showMode(button.getAttribute('aria-controls'));
+}
+function loadMode() {
+  const requested = location.hash.slice(1);
+  showMode(['two','six'].includes(requested) ? requested : main.dataset.count === '6' ? 'six' : 'two');
+}
+loadMode();
+window.addEventListener('hashchange',loadMode);
+const sizes = document.querySelectorAll('nav[aria-label="预览宽度"] button');
+sizes.forEach((button, index) => button.onclick = () => {
+  main.classList.toggle('mini', index === 1);
+  sizes.forEach(other => other.setAttribute('aria-pressed', String(button === other)));
 });
 for (const figure of document.querySelectorAll('figure')) {
   const image = figure.querySelector('img');
@@ -60,7 +100,7 @@ for (const figure of document.querySelectorAll('figure')) {
   image.onload = () => {
     status.textContent = image.naturalWidth + ' × ' + image.naturalHeight;
     image.hidden = false;
-    caption.textContent = '更换图片';
+    caption.textContent = '更换 ' + figure.dataset.id.toUpperCase() + ' 版';
   };
   image.onerror = () => {
     status.textContent = '图片无法打开';
@@ -76,7 +116,8 @@ for (const figure of document.querySelectorAll('figure')) {
     pick.value = '';
   };
   const local = image.dataset.file;
-  if (location.protocol === 'file:' && /^cover-[ab]\.(png|jpe?g|webp)$/i.test(local)) {
+  if (location.protocol === 'file:' && /^cover-(?:[ab]|0[1-6])\.(png|jpe?g|webp)$/i.test(local)
+      && local.toLowerCase().startsWith('cover-' + figure.dataset.id + '.')) {
     image.src = './' + encodeURIComponent(local);
   }
 }
